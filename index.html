@@ -2143,6 +2143,7 @@ function initHero3D() {
   }
   const PAL = () => palette.map(c => c.clone());
 
+  let nameRight = 0;   // V48: right edge of the name in the hero (px), kept up to date by resize()
   const FX = (() => {
     const par = new Float32Array(N * 2), role = new Uint8Array(N), jit = new Float32Array(N * 3);
     const H = 3.9, RAD = 0.9, TURNS = 2.1, RUNGS = 21, LEAN = -0.28, ct = Math.cos(LEAN), st_ = Math.sin(LEAN);
@@ -2187,12 +2188,18 @@ function initHero3D() {
       const w = heroEl.clientWidth, h = heroEl.clientHeight;
       tagEls.forEach((el, j) => {
         const s = (tagRung[j] + 0.5) / RUNGS, y = (s - 0.5) * H, a = s * TURNS * Math.PI * 2 + phase + group.rotation.y;
-        const side = Math.cos(a) >= 0 ? 1 : -1, xx = side * 1.12;
-        v3.set(xx * ct - y * st_, xx * st_ + y * ct, 0).applyMatrix4(group.matrixWorld).project(camera);
-        const op = clamp((Math.abs(Math.cos(a)) - 0.72) / 0.22, 0, 1) * (mode === 'dna' ? 1 : 0);
+        // V48: labels sit on the right of the helix, so the gap between the name and the helix stays clean;
+        // a label only goes to the left if it still stays well clear of the name, otherwise it waits
+        const at = xx => { v3.set(xx * ct - y * st_, xx * st_ + y * ct, 0).applyMatrix4(group.matrixWorld).project(camera); return [(v3.x * 0.5 + 0.5) * w, (-v3.y * 0.5 + 0.5) * h - 11]; };
+        const ow = el.offsetWidth;
+        let [px, py] = at(1.12), lx = px + 6, show = 1;
+        if (lx + ow > w - 100) {
+          const q = at(-1.12), l2 = q[0] - ow - 6;
+          if (l2 > nameRight + 40) { lx = l2; py = q[1]; } else show = 0;
+        }
+        const op = clamp((Math.abs(Math.cos(a)) - 0.72) / 0.22, 0, 1) * (mode === 'dna' ? 1 : 0) * show;
         el.style.opacity = op.toFixed(2);
-        const px = (v3.x * 0.5 + 0.5) * w, py = (-v3.y * 0.5 + 0.5) * h - 11;
-        el.style.transform = `translate(${(side > 0 ? px : px - el.offsetWidth).toFixed(1)}px,${py.toFixed(1)}px)`;
+        el.style.transform = `translate(${lx.toFixed(1)}px,${py.toFixed(1)}px)`;
         el.firstChild.style.background = palette[j % palette.length].getStyle();
       });
     }
@@ -2291,7 +2298,8 @@ function initHero3D() {
         lines.forEach(e => { bottom = Math.max(bottom, e.getBoundingClientRect().bottom - hr.top); });
         if (right > 0) {
           const upp = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / h;
-          const gap = Math.max(36, w * 0.03);
+          const gap = Math.max(80, w * 0.04);   // V48: wider breathing room between the last "A" and the helix
+          nameRight = right;
           const Lw = (right + gap - w / 2) * upp, Rw = (w / 2 - 30) * upp, yb = (h / 2 - bottom) * upp;
           const RM = 1.15, LEANK = 0.276, HALF = 1.95;
           let sc = 1, ox = 2.35;
