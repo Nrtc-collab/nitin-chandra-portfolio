@@ -2266,6 +2266,32 @@ function initHero3D() {
         floaters.forEach(f => { const b = f.userData.base; f.userData.mob = [b[0], b[1] + baseY - 2.0, b[2]]; });
       }
     }
+    // V46: on laptops / desktops the helix always keeps a clear gap from the end of the name (the last "A"),
+    // on every screen size: it slides right, and only if the screen is too narrow it also gets a little smaller
+    if (w > 900) {
+      const ins = heroEl.querySelectorAll('.hero-title .line-in'), lines = heroEl.querySelectorAll('.hero-title .line');
+      if (ins.length && lines.length) {
+        const hr = heroEl.getBoundingClientRect();
+        let right = 0, bottom = 0;
+        ins.forEach(e => { right = Math.max(right, e.getBoundingClientRect().right - hr.left); });
+        lines.forEach(e => { bottom = Math.max(bottom, e.getBoundingClientRect().bottom - hr.top); });
+        if (right > 0) {
+          const upp = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / h;
+          const gap = Math.max(36, w * 0.03);
+          const Lw = (right + gap - w / 2) * upp, Rw = (w / 2 - 30) * upp, yb = (h / 2 - bottom) * upp;
+          const RM = 1.15, LEANK = 0.276, HALF = 1.95;
+          let sc = 1, ox = 2.35;
+          for (let k = 0; k < 14; k++) {
+            const need = Lw + sc * RM - LEANK * Math.max(yb, -HALF * sc);
+            ox = Math.max(2.35, need);
+            if (need <= 2.35 || ox + sc * (RM + LEANK * HALF) <= Rw || sc <= 0.7) break;
+            sc *= 0.96;
+          }
+          offsetX = ox;
+          group.scale.setScalar(sc);
+        }
+      }
+    }
   }
   addEventListener('resize', resize);
   resize();
