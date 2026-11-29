@@ -2312,7 +2312,7 @@ function initHero3D() {
     floaters.forEach(f => { f.userData.mob = null; });
     // V44: on phones the helix is centred behind the hero text block and never pokes out above the banner
     const block = heroEl.querySelector('.hero-inner');
-    heroFade = w <= 760 ? 0.5 : 1;
+    heroFade = w <= 760 ? 0.65 : 1;   // V51: helix a little more visible on phones
     if (w <= 760 && block) {
       const upp = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / h;
       const tr = block.getBoundingClientRect(), hr = heroEl.getBoundingClientRect();
