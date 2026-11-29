@@ -161,6 +161,20 @@ body.loaded .hero-title .line:nth-child(2) .line-in{animation-delay:.12s}
   .hero-ctas .btn{flex:1 1 0;min-width:0;justify-content:center;gap:8px;padding:12px 10px;font-size:14px}
 }
 @media (max-width:350px){.hero-ctas .btn{font-size:13px;gap:6px;padding:12px 8px}.hero-ctas .btn svg{width:15px;height:15px}}
+/* V47: laptops with a short browser window (e.g. 1920x1080 screens at 150% Windows scale, ~1265x590) —
+   the hero sizes itself by the window height too, so the name, text and buttons fit on one screen at 100% zoom */
+@media (min-width:901px) and (max-height:860px){
+  #hero{padding-top:92px;padding-bottom:76px}
+  .hero-title{font-size:clamp(52px,min(9.2vw,calc((100svh - 470px) / 1.76)),148px)}
+  .shape-switch{bottom:22px}
+  .hero-hint{bottom:26px}
+  #hero .scroll-cue{display:none}
+}
+@media (min-width:901px) and (max-height:700px){
+  .hero-title{font-size:clamp(52px,min(9.2vw,calc((100svh - 430px) / 1.76)),148px);margin:16px 0 14px}
+  .hero-role{margin:0 0 8px}
+  .hero-sub{line-height:1.55;margin:0 0 20px}
+}
 @media (max-width:760px){
   /* V45: text, buttons and helix sit together in the middle of the screen, the shape switch follows right under the buttons */
   #hero{flex-direction:column;justify-content:center;align-items:flex-start;padding-top:84px;padding-bottom:24px}
