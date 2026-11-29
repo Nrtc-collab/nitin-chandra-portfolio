@@ -2338,24 +2338,23 @@ function initHero3D() {
           nameRight = right;
           const Lw = (right + gap - w / 2) * upp, Rw = (w / 2 - 30) * upp, yb = (h / 2 - bottom) * upp;
           const RM = 1.15, LEANK = 0.276, HALF = 1.95;
-          // V52: the helix's top end always stays at least 20px below the menu bar (and its bottom clear of the DNA/Galaxy switch);
-          // if it does not fit, it is centred in the free band and made a little smaller
+          // V53: helix keeps its full size; on short screens it only slides down so its top end stays at least 20px below the menu bar
           const navEl = document.getElementById('nav');
           const navB = navEl ? navEl.getBoundingClientRect().bottom : 90;
-          const TOPW = 2.3, bandTop = navB + 20, bandBot = h - 84;
-          let sc = 1, by = 0;
-          if (h / 2 - TOPW / upp < bandTop || h / 2 + TOPW / upp > bandBot) {
-            sc = Math.min(1, ((bandBot - bandTop) / 2) * upp / TOPW);
-            by = (h / 2 - (bandTop + bandBot) / 2) * upp;
-          }
+          const TOPW = 2.3, bandTop = navB + 20;
+          let sc = 1, by = 0, ox = 2.35;
+          const fit = () => {
+            sc = 1;
+            for (let k = 0; k < 14; k++) {
+              const need = Lw + sc * RM - LEANK * Math.max(yb - by, -HALF * sc);
+              ox = Math.max(2.35, need);
+              if (need <= 2.35 || ox + sc * (RM + LEANK * HALF) <= Rw || sc <= 0.7) break;
+              sc *= 0.96;
+            }
+          };
+          fit();
+          if (h / 2 - TOPW * sc / upp < bandTop) { by = (h / 2 - (bandTop + TOPW * sc / upp)) * upp; fit(); }
           baseY = by;
-          let ox = 2.35;
-          for (let k = 0; k < 14; k++) {
-            const need = Lw + sc * RM - LEANK * Math.max(yb - by, -HALF * sc);
-            ox = Math.max(2.35, need);
-            if (need <= 2.35 || ox + sc * (RM + LEANK * HALF) <= Rw || sc <= 0.7) break;
-            sc *= 0.96;
-          }
           offsetX = ox;
           group.scale.setScalar(sc);
         }
