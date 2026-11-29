@@ -2437,13 +2437,19 @@ function initHero3D() {
 $$('.shape-switch button').forEach(b => b.addEventListener('click', () => hero3d && hero3d.setMode(b.dataset.shape)));
 
 /* ---------- boot ---------- */
-hero3d = initHero3D();
-if (!hero3d) { document.body.classList.add('no-3d'); $('#heroHint').textContent = ''; }
-else {
-  hero3d.setPalette(PALETTES[document.body.dataset.mood]);
-  if (CONFIG.portrait) { const img = new Image(); img.onload = () => hero3d.loadPortrait(img); img.src = CONFIG.portrait; }
-  if (!finePointer) $('#heroHint').textContent = 'Tap the helix to burst it';
+// V54: the helix is hidden behind the intro film, so it is only built and drawn once the intro opens onto the site
+// (the intro plays smoother, the page does less work while loading, and the helix's entry animation is now actually seen)
+function bootHero() {
+  hero3d = initHero3D();
+  if (!hero3d) { document.body.classList.add('no-3d'); $('#heroHint').textContent = ''; }
+  else {
+    hero3d.setPalette(PALETTES[document.body.dataset.mood]);
+    if (CONFIG.portrait) { const img = new Image(); img.onload = () => hero3d.loadPortrait(img); img.src = CONFIG.portrait; }
+    if (!finePointer) $('#heroHint').textContent = 'Tap the helix to burst it';
+  }
 }
+if (document.getElementById('intro') && window.__introGate) window.__introGate.then(() => setTimeout(bootHero, 0));
+else bootHero();
 bindMagnetic(); bindTilt();
 layoutBento(); layoutReels(); onScroll();
 addEventListener('resize', () => { layoutBento(); layoutReels(); });
