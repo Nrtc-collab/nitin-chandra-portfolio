@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# resume PDF is for manual download only, not for search engines
+Disallow: /assets/Nitin_Chandra_Resume_Brand_Content_Strategist_Noida_2026_Final.pdf
+Disallow: /*.pdf$
 
 Sitemap: https://www.nitinchandra.services/sitemap.xml
