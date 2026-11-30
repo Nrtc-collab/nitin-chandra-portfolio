@@ -409,18 +409,11 @@ body.loaded .hero-title .line:nth-child(2) .line-in{animation-delay:.12s}
 .cv-badge:hover .cv-core,.cv-badge:focus-visible .cv-core{transform:scale(1.12) translateY(2px);background:var(--a1)}
 .cv-badge:hover .cv-ring{animation-duration:4s}
 @keyframes cvSpin{to{transform:rotate(360deg)}}
-.cv-strip{flex:1 1 100%;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 20px;margin:0 0 10px;border:1.5px dashed color-mix(in srgb,var(--a3) 55%,transparent);border-radius:18px;background:linear-gradient(110deg,color-mix(in srgb,var(--a1) 10%,transparent),color-mix(in srgb,var(--a2) 8%,transparent) 55%,transparent)}
-.cv-paper{display:block;flex:none;transform:rotate(-8deg);filter:drop-shadow(6px 8px 0 color-mix(in srgb,var(--a2) 55%,transparent));transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
-.cv-strip:hover .cv-paper{transform:rotate(4deg) translateY(-6px)}
-.cv-txt{display:flex;flex-direction:column;gap:4px;flex:1 1 220px;min-width:0}
-.cv-txt small{font-family:var(--ff-m);font-size:11px;letter-spacing:.14em;color:var(--a3)}
-.cv-txt b{font-family:var(--ff-d);font-weight:700;font-size:clamp(17px,2vw,22px);line-height:1.2;color:var(--text)}
-.footer .cv-dl{color:var(--ink)}
+.cv-row{display:flex;justify-content:center;margin-top:18px}
+.cv-row .cv-dl{color:var(--ink)}
 @media (max-width:760px){
   .hero-inner .cv-badge{position:absolute;right:0;top:-8px;width:64px;height:64px;margin:0}
   .hero-inner .cv-badge .cv-core{width:32px;height:32px}
-  .cv-strip{padding:16px}
-  .cv-dl{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.cv-ring{animation:none}}
 @media (min-width:761px){.footer{padding-right:calc(var(--pad) + 74px)}}
@@ -1428,19 +1421,15 @@ html.intro-lock,html.intro-lock body{overflow:hidden!important}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <span class="status" id="emailStatus" role="status"></span>
     </div>
+    <div class="cv-row">
+      <a href="assets/Nitin_Chandra_Resume_Brand_Content_Strategist_Noida_2026_Final.pdf" download="Nitin_Chandra_Resume_Brand_Content_Strategist.pdf" class="btn btn-primary magnetic cv-dl" data-cursor="CV">Download resume
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+    </div>
   </div>
 </section>
 </main>
 
 <footer class="footer">
-  <div class="cv-strip">
-    <span class="cv-paper" aria-hidden="true">
-      <svg viewBox="0 0 64 80" width="56" height="70"><path d="M6 2h38l16 16v56a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#fffaf4"/><path d="M44 2v12a4 4 0 0 0 4 4h12" fill="#e7dfd6"/><rect x="10" y="12" width="22" height="5" rx="2" fill="#17131f"/><rect x="10" y="20" width="14" height="4" rx="2" fill="#ff5a36"/><rect x="10" y="31" width="44" height="3" rx="1.5" fill="#cfc6bd"/><rect x="10" y="38" width="38" height="3" rx="1.5" fill="#cfc6bd"/><rect x="10" y="45" width="42" height="3" rx="1.5" fill="#cfc6bd"/><rect x="10" y="55" width="30" height="3" rx="1.5" fill="#cfc6bd"/><rect x="10" y="62" width="40" height="3" rx="1.5" fill="#cfc6bd"/><circle cx="52" cy="66" r="7" fill="#e83e8c"/><circle cx="50" cy="10" r="0" fill="none"/></svg>
-    </span>
-    <span class="cv-txt"><small>RESUME · 1 PAGE · PDF</small><b>Hiring? Take my resume with you.</b></span>
-    <a href="assets/Nitin_Chandra_Resume_Brand_Content_Strategist_Noida_2026_Final.pdf" download="Nitin_Chandra_Resume_Brand_Content_Strategist.pdf" class="btn btn-primary magnetic cv-dl" data-cursor="CV">Download resume
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
-  </div>
   <span>© 2026 Nitin Chandra</span>
   <span>Designed &amp; developed by <strong style="color:var(--text);font-weight:600">NITIN CHANDRA</strong></span>
   <a href="#hero">Back to top ↑</a>
