@@ -418,6 +418,28 @@ body.loaded .hero-title .line:nth-child(2) .line-in{animation-delay:.12s}
 }
 @media (prefers-reduced-motion:reduce){.cv-ring{animation:none}}
 @media (min-width:761px){.footer{padding-right:calc(var(--pad) + 74px)}}
+/* V58: at the very bottom of the page the whole "Let's make something loud." block + footer fit on one screen;
+   sizes follow the screen height as well as its width, so every laptop / phone / browser adjusts on its own */
+.contact{padding-bottom:clamp(28px,6vh,120px)}
+.contact .big-cta{font-size:clamp(36px,min(7.4vw,12.5vh),128px);margin-bottom:clamp(18px,4.5vh,50px)}
+.contact .orb{width:clamp(108px,min(16vw,22vh),200px)}
+.contact-row{margin-top:clamp(16px,4vh,50px)}
+.cv-row{margin-top:clamp(10px,1.8vh,18px)}
+@supports (height:1svh){
+  .contact{padding-bottom:clamp(28px,6svh,120px)}
+  .contact .big-cta{font-size:clamp(36px,min(7.4vw,12.5svh),128px);margin-bottom:clamp(18px,4.5svh,50px)}
+  .contact .orb{width:clamp(108px,min(16vw,22svh),200px)}
+  .contact-row{margin-top:clamp(16px,4svh,50px)}
+  .cv-row{margin-top:clamp(10px,1.8svh,18px)}
+}
+/* the "Say hello" text shrinks with the orb so it always stays inside the circle */
+.contact .orb{container-type:inline-size}
+@supports (width:1cqi){.contact .orb span{font-size:min(18px,11.5cqi)}}
+@media (max-width:760px){
+  .contact .big-cta{font-size:clamp(34px,min(10.3vw,6.2vh),40px)}
+  .contact .orb{width:clamp(108px,17vh,150px)}
+  @supports (height:1svh){.contact .big-cta{font-size:clamp(34px,min(10.3vw,6.2svh),40px)}.contact .orb{width:clamp(108px,17svh,150px)}}
+}
 
 
 /* ---------- lightbox ---------- */
