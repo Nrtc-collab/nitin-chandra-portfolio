@@ -402,6 +402,8 @@ body.loaded .hero-title .line:nth-child(2) .line-in{animation-delay:.12s}
 .email{font-family:var(--ff-m);font-size:15px;padding:0 20px;min-height:48px;display:inline-flex;align-items:center;border:1px dashed var(--line);border-radius:999px}
 .footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding:28px var(--pad);border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 .footer a{text-decoration:none;color:var(--text)}
+.footer .foot-note{flex:1 1 100%;margin:0;font-size:12px;line-height:1.5;color:var(--muted);opacity:.75}
+@media (max-width:760px){.footer{padding-top:16px;padding-bottom:16px;padding-right:calc(var(--pad) + 60px);gap:6px 14px;font-size:13px}.footer .foot-note{font-size:11px;line-height:1.4}}
 /* V49: downloadable resume, spinning stamp in the hero and a paper card in the footer */
 .cv-badge{position:relative;display:inline-grid;place-items:center;width:76px;height:76px;flex:none;border-radius:50%;color:var(--text);text-decoration:none;align-self:center;margin:-14px 0 -14px 6px}
 .cv-ring{position:absolute;inset:0;width:100%;height:100%;animation:cvSpin 12s linear infinite}
@@ -1456,6 +1458,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden!important}
   <span>© 2026 Nitin Chandra</span>
   <span>Designed &amp; developed by <strong style="color:var(--text);font-weight:600">NITIN CHANDRA</strong></span>
   <a href="#hero">Back to top ↑</a>
+  <p class="foot-note">This site uses Google Analytics and Microsoft Clarity cookies to understand how visitors use it.</p>
 </footer>
 
 <nav class="sdock" id="sdock" aria-label="Page scroll">
@@ -3330,6 +3333,70 @@ function codeFilm() {
   var t = document.createElement('script'); t.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; t.crossOrigin = 'anonymous'; t.onload = run; t.onerror = run;
   document.head.appendChild(t);
   setTimeout(run, 12000);
+})();
+</script>
+<script>
+/* V62: visitor analytics — Google Analytics 4 + Microsoft Clarity.
+   Small stubs queue events from the very first moment; the real scripts load only after the intro opens
+   (or shortly after load on repeat visits), so they never slow the first paint or the intro.
+   Every click / section / form is tracked from here. Future features: give any element data-track="event_name";
+   a future contact form is tracked automatically on submit as "generate_lead" (or its own data-track name). */
+(function () {
+  var GA = 'G-E1X4BWVWZS', CL = 'znhdc6jlv5';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', GA);
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.appendChild(g);
+    var c = document.createElement('script'); c.async = true; c.src = 'https://www.clarity.ms/tag/' + CL; document.head.appendChild(c);
+  }
+  function later() { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 2500 }); else load(); }, 1200); }
+  if (document.getElementById('intro') && window.__introGate) window.__introGate.then(later);
+  else later();
+  setTimeout(load, 15000);
+
+  function track(name, params) { try { gtag('event', name, params || {}); clarity('event', name); } catch (e) {} }
+  window.ncTrack = track;
+  function where(el) {
+    if (el.closest('#nav, #mmenu')) return 'menu';
+    if (el.closest('.footer')) return 'footer';
+    var sec = el.closest('section[id]'); return sec ? sec.id : 'page';
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest && e.target.closest('a,button,[data-track]'); if (!t) return;
+    var at = where(t), href = t.getAttribute('href') || '';
+    if (t.dataset.track) return track(t.dataset.track, { section: at });
+    if (t.hasAttribute('download') || /\.pdf($|\?)/i.test(href)) return track('resume_download', { section: at });
+    if (t.id === 'orbLink') return track('say_hello_click', { section: at });
+    if (/^mailto:/i.test(href)) return track('email_click', { section: at });
+    if (t.id === 'linkedinLink' || /linkedin\.com/i.test(t.href || '')) return track('linkedin_click', { section: at });
+    if (t.id === 'copyEmail') return track('email_copy', { section: at });
+    if (t.id === 'inSkip') return track('intro_skip');
+    if (t.id === 'heroMore') return track('read_more', { section: at });
+    if (t.id === 'copyBrief') return track('brief_copy');
+    if (t.classList.contains('mood')) return track('mood_change', { mood: t.dataset.mood });
+    if (t.closest('.shape-switch')) return track('helix_shape', { shape: t.dataset.shape });
+    if (t.classList.contains('chip')) { var g = t.closest('[data-group]'); return track('brief_choice', { group: g ? g.dataset.group : '', choice: t.dataset.val }); }
+    if (href.charAt(0) === '#' && href.length > 1) return track('nav_click', { target: href.slice(1), section: at });
+    if (/^https?:/i.test(href) && t.host !== location.host) return track('outbound_click', { url: t.href, section: at });
+  }, true);
+  document.addEventListener('submit', function (e) {
+    var f = e.target; track(f.dataset.track || 'generate_lead', { form: f.id || f.getAttribute('name') || 'form', section: where(f) });
+  }, true);
+  if ('IntersectionObserver' in window) {
+    var seen = {}, io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { var id = en.target.id; if (en.isIntersecting && !seen[id]) { seen[id] = 1; track('section_view', { section: id }); io.unobserve(en.target); } });
+    }, { threshold: 0.35 });
+    document.querySelectorAll('main section[id]:not([hidden])').forEach(function (s) { io.observe(s); });
+  }
+  var ml = document.getElementById('meterLabel');
+  if (ml && 'MutationObserver' in window) {
+    var mo = new MutationObserver(function () { if (/complete\./i.test(ml.textContent)) { track('brief_complete'); mo.disconnect(); } });
+    mo.observe(ml, { childList: true, characterData: true, subtree: true });
+  }
 })();
 </script>
 </body>
